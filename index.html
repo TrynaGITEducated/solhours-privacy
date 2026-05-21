@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sol Hours - Solar Intelligence App</title>
+    <link rel="icon" type="image/jpeg" href="assets/sh-logo.jpeg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #121212;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #FF9800;
+            padding-bottom: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            object-fit: cover;
+        }
+
+        .app-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #FF9800;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333333;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 24px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #aaaaaa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: #FF9800;
+            color: #121212;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #333333;
+            color: #ffffff;
+        }
+
+        /* Content Sections */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Headers */
+        h1 {
+            font-size: 24px;
+            color: #FF9800;
+            margin: 30px 0 15px 0;
+            border-left: 4px solid #FF9800;
+            padding-left: 15px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #FF9800;
+            margin: 20px 0 10px 0;
+        }
+
+        h3 {
+            font-size: 16px;
+            color: #ffffff;
+            margin: 15px 0 8px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #dddddd;
+        }
+
+        ul {
+            margin: 10px 0 20px 25px;
+            color: #dddddd;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Cards */
+        .info-card {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #FF9800;
+        }
+
+        .info-card p {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #333333;
+            color: #888888;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact */
+        .contact {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .contact a {
+            color: #FF9800;
+            text-decoration: none;
+        }
+
+        /* Last Updated */
+        .last-updated {
+            font-size: 12px;
+            color: #888888;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="assets/sh-logo.jpeg" alt="Sol Hours Logo" class="logo-img">
+                <div class="app-title">SOL HOURS</div>
+            </div>
+            <div class="tagline">Solar intelligence at your fingertips</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('privacy')">Privacy Policy</button>
+            <button class="tab-btn" onclick="showTab('terms')">Terms of Service</button>
+        </div>
+
+        <!-- Privacy Policy Content -->
+        <div id="privacy" class="tab-content active">
+            <div class="last-updated">Last Updated: May 21, 2026</div>
+
+            <h1>Privacy Policy</h1>
+            <p>Sol Hours ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p>
+
+            <div class="info-card">
+                <p><strong>📱 Quick Summary:</strong> Sol Hours uses your location and search addresses only to calculate solar potential. We do not sell your data or share it with third parties for marketing.</p>
+            </div>
+
+            <h1>Information We Collect</h1>
+
+            <h2>📍 Location Information</h2>
+            <p>With your permission, we collect your device's precise location to provide solar calculations for your current area. You can decline this permission and still use the app by manually entering addresses.</p>
+
+            <h2>🔍 Search Addresses</h2>
+            <p>We collect the addresses you search to provide solar viability scores. These are transmitted to our geocoding service (OpenStreetMap Nominatim) and NASA POWER API to retrieve solar data.</p>
+
+            <h2>💾 Pro Status</h2>
+            <p>If you purchase Sol Hours Pro, your purchase status is stored locally on your device and verified through RevenueCat, our secure in-app purchase handler.</p>
+
+            <h2>📊 Usage Data</h2>
+            <p>We may collect anonymous usage data to improve the app, such as feature usage and crash reports. This data cannot be used to identify you personally.</p>
+
+            <h1>How We Use Your Information</h1>
+            <ul>
+                <li>Calculate solar viability scores for your searched addresses</li>
+                <li>Provide accurate solar irradiance data from NASA satellites</li>
+                <li>Process in-app purchases and verify Pro status</li>
+                <li>Improve app performance and user experience</li>
+                <li>Respond to support requests and feedback</li>
+            </ul>
+
+            <h1>Third-Party Services</h1>
+            <p>We use the following third-party services to make Sol Hours work:</p>
+            <ul>
+                <li><strong>NASA POWER API</strong> - Provides satellite solar irradiance data</li>
+                <li><strong>OpenStreetMap Nominatim</strong> - Converts addresses to geographic coordinates</li>
+                <li><strong>RevenueCat</strong> - Processes in-app purchases and verifies Pro subscriptions</li>
+                <li><strong>Expo / EAS</strong> - App development and distribution platform</li>
+            </ul>
+            <p>These services have their own privacy policies. We encourage you to review them.</p>
+
+            <h1>Data Storage and Security</h1>
+            <p>Your Pro status and app preferences are stored locally on your device using AsyncStorage. We do not maintain servers that store your personal data. All API requests are made over encrypted HTTPS connections.</p>
+
+            <h1>Children's Privacy</h1>
+            <p>Sol Hours is not intended for children under 13. We do not knowingly collect personal information from children under 13.</p>
+
+            <h1>Your Rights</h1>
+            <p>You have the right to:</p>
+            <ul>
+                <li>Access the data we collect about you</li>
+                <li>Request deletion of your data</li>
+                <li>Opt out of location permissions at any time</li>
+                <li>Clear app cache and reset Pro status via Settings</li>
+            </ul>
+
+            <h1>Changes to This Policy</h1>
+            <p>We may update this Privacy Policy from time to time. Continued use of Sol Hours after changes constitutes acceptance of the revised policy.</p>
+        </div>
+
+        <!-- Terms of Service Content -->
+        <div id="terms" class="tab-content">
+            <div class="last-updated">Last Updated: May 21, 2026</div>
+
+            <h1>Terms of Service</h1>
+            <p>By downloading, accessing, or using Sol Hours ("the App"), you agree to be bound by these Terms of Service.</p>
+
+            <h1>Acceptable Use</h1>
+            <p>You agree to use Sol Hours only for its intended purpose: calculating solar viability for addresses. You may not:</p>
+            <ul>
+                <li>Use the App for any illegal purpose</li>
+                <li>Attempt to reverse engineer or extract source code</li>
+                <li>Bypass or circumvent the Pro feature paywall</li>
+                <li>Interfere with API connections to NASA or other services</li>
+                <li>Use automated scripts or bots to query the App</li>
+            </ul>
+
+            <h1>In-App Purchases</h1>
+            <p>Sol Hours offers a one-time purchase to unlock Pro features. Pro features include monthly solar charts, PDF report export, and unlimited searches.</p>
+            <ul>
+                <li><strong>Price:</strong> $2.99 USD (subject to regional taxes)</li>
+                <li><strong>Type:</strong> Non-consumable (one-time, permanent)</li>
+                <li><strong>Restore:</strong> Purchases can be restored on any device using the same Google account</li>
+                <li><strong>Refunds:</strong> Refunds are handled by Google Play. Contact Google Play support for refund requests</li>
+            </ul>
+
+            <div class="info-card">
+                <p><strong>⚠️ Demo Mode Notice:</strong> During testing, Pro features may be unlocked via demo mode. This does not constitute a real purchase.</p>
+            </div>
+
+            <h1>Disclaimer of Warranties</h1>
+            <p>Sol Hours provides solar estimates based on NASA satellite data. These are <strong>estimates only</strong> and should not be relied upon for final solar installation decisions. Factors such as shading, roof angle, local weather patterns, and equipment efficiency affect actual solar output.</p>
+            <p>THE APP IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND.</p>
+
+            <h1>Limitation of Liability</h1>
+            <p>To the maximum extent permitted by law, Sol Hours and its developer shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the App or solar calculations.</p>
+
+            <h1>Third-Party Services</h1>
+            <p>Sol Hours relies on:</p>
+            <ul>
+                <li><strong>NASA POWER API</strong> - Subject to NASA's terms and data availability</li>
+                <li><strong>OpenStreetMap Nominatim</strong> - Subject to OSM's terms (rate limits apply)</li>
+            </ul>
+            <p>We are not responsible for downtime or data unavailability from these services.</p>
+
+            <h1>Termination</h1>
+            <p>We reserve the right to suspend or terminate access to Sol Hours for violations of these Terms.</p>
+
+            <h1>Changes to Terms</h1>
+            <p>We may update these Terms. Continued use of the App constitutes acceptance of the revised Terms.</p>
+
+            <h1>Governing Law</h1>
+            <p>These Terms shall be governed by the laws of South Africa, without regard to conflict of law principles.</p>
+
+            <h1>Contact</h1>
+            <p>For questions about these Terms, contact us at: <a href="mailto:tecsrtagg@proton.me">tecsrtagg@proton.me</a></p>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Sol Hours. All rights reserved.</p>
+            <p>Data provided by NASA POWER satellite imagery | Geocoding by OpenStreetMap</p>
+            <p><a href="mailto:tecsrtagg@proton.me">tecsrtagg@proton.me</a></p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.getElementById('privacy').classList.remove('active');
+            document.getElementById('terms').classList.remove('active');
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
